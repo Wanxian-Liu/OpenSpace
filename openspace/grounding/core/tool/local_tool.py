@@ -18,7 +18,10 @@ class LocalTool(BaseTool):
 
         # Else fall back to thread-pooled _run if provided
         if self.__class__._run is not LocalTool._run:
-            loop = asyncio.get_running_loop()
+            try:
+                loop = asyncio.get_running_loop()
+            except RuntimeError:
+                loop = asyncio.get_event_loop()
             return await loop.run_in_executor(None, lambda: self._run(**kwargs))
 
         raise NotImplementedError(

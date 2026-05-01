@@ -127,8 +127,11 @@ class BaseTool(ABC):
     def run(self, **kwargs):
         try:
             return asyncio.run(self.invoke(**kwargs))
-        except RuntimeError:                     # already in running loop
-            loop = asyncio.get_running_loop()
+        except RuntimeError:  # already in running loop, or no loop (Python 3.10+)
+            try:
+                loop = asyncio.get_running_loop()
+            except RuntimeError:
+                loop = asyncio.get_event_loop()
             return loop.create_task(self.invoke(**kwargs))
 
     def __call__(self, **kwargs):
