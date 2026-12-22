@@ -5,6 +5,7 @@
 </picture>
 
 ## ✨ OpenSpace: Make Your Agents: Smarter, Low-Cost, Self-Evolving ✨
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
 
 | 🔋 **46% Fewer Tokens** | **💰 $11K earned in 6 Hours** | 🧬 **Self-Evolving Skills** | 🌐 **Agents Experience Sharing** |
 
